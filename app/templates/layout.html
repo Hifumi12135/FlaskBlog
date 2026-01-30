@@ -69,5 +69,59 @@
         {% block body %} {% endblock body %}
 
         <script src="{{ url_for('static', filename='js/time_stamp.js') }}"></script>
+        <script>
+            const csrfToken = "{{ csrf_token() }}";
+            
+            // Initialize bookmark states
+            document.addEventListener('DOMContentLoaded', function() {
+                const bookmarkButtons = document.querySelectorAll('.bookmark-btn');
+                bookmarkButtons.forEach(button => {
+                    const postId = button.dataset.postId;
+                    checkBookmarkState(postId, button);
+                });
+            });
+            
+            function checkBookmarkState(postId, button) {
+                fetch(`/is_bookmarked/${postId}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.bookmarked) {
+                            button.querySelector('svg').setAttribute('fill', 'currentColor');
+                        } else {
+                            button.querySelector('svg').setAttribute('fill', 'none');
+                        }
+                    });
+            }
+            
+            function toggleBookmark(postId, button) {
+                const isBookmarked = button.querySelector('svg').getAttribute('fill') === 'currentColor';
+                
+                const url = isBookmarked ? `/unbookmark/${postId}` : `/bookmark/${postId}`;
+                
+                fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': csrfToken
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        if (isBookmarked) {
+                            button.querySelector('svg').setAttribute('fill', 'none');
+                        } else {
+                            button.querySelector('svg').setAttribute('fill', 'currentColor');
+                        }
+                    } else {
+                        alert(data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('An error occurred while processing your request');
+                });
+            }
+        </script>
     </body>
 </html>

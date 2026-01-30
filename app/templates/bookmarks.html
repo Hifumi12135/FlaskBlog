@@ -1,0 +1,64 @@
+{% extends 'layout.html' %} {% block head %}
+<title>{{ translations.bookmarks.my_bookmarks }}</title>
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content="{{ translations.bookmarks.my_bookmarks }}" />
+<meta
+    property="og:image"
+    content="https://raw.githubusercontent.com/DogukanUrker/flaskBlog/main/images/Icon180.ico"
+/>
+<meta property="og:url" content="{{ request.base_url }}" />
+<meta
+    property="og:description"
+    content="{{ translations.about.description }}"
+/>
+<meta property="og:site_name" content="flaskBlog" />
+<meta name="twitter:site" content="@dogukanurker" />
+<meta name="twitter:title" content="{{ translations.bookmarks.my_bookmarks }}" />
+<meta
+    name="twitter:description"
+    content="{{ translations.about.description }}"
+/>
+<meta
+    name="twitter:image"
+    content="https://raw.githubusercontent.com/DogukanUrker/flaskBlog/main/images/Icon180.ico"
+/>
+{% endblock head %} {% block body %}
+
+<div class="container mx-auto px-4">
+    <div class="flex justify-between items-center mt-8 max-w-6xl mx-auto">
+        <h1 class="text-2xl font-bold">
+            {{ translations.bookmarks.my_bookmarks }}
+        </h1>
+    </div>
+
+    {% if posts %}
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mt-8 max-w-7xl mx-auto">
+            {% for post in posts %}
+                {% from "components/post_card_macro.html" import post_card with context %}
+                {{ post_card(post=post, author_profile_picture=get_profile_picture(post[5])) }}
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="card card-compact bg-base-200 shadow-sm max-w-md mx-auto mt-8">
+            <div class="card-body items-center text-center">
+                <i class="ti ti-bookmark text-6xl text-base-content/40"></i>
+                <h2 class="card-title text-xl">
+                    {{ translations.bookmarks.no_bookmarks }}
+                </h2>
+                <p class="text-base-content/60">
+                    {{ translations.bookmarks.start_bookmarking }}
+                </p>
+                <div class="card-actions">
+                    <a href="/" class="btn btn-primary">
+                        {{ translations.bookmarks.explore_posts }}
+                    </a>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
+    {% from "components/footer.html" import footer %}
+    {{ footer(translations) }}
+</div>
+{% endblock body %}

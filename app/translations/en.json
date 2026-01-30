@@ -193,6 +193,12 @@
     "policy": "Privacy Policy",
     "by": "By signing up, you accept"
   },
+  "bookmarks": {
+    "my_bookmarks": "My Bookmarks",
+    "no_bookmarks": "No bookmarks yet",
+    "start_bookmarking": "Start bookmarking posts you like",
+    "explore_posts": "Explore Posts"
+  },
   "user": {
     "posts": "Posts",
     "comments": "Comments",

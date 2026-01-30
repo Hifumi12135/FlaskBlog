@@ -5,6 +5,14 @@ from database import db
 from utils.time import current_time_stamp
 
 
+# Define bookmarks table first before User and Post models
+bookmarks = db.Table('bookmarks',
+    db.Column('user_id', db.Integer, db.ForeignKey('users.user_id'), primary_key=True),
+    db.Column('post_id', db.Integer, db.ForeignKey('posts.id'), primary_key=True),
+    db.Column('time_stamp', db.Integer, default=current_time_stamp)
+)
+
+
 class User(db.Model):
     __tablename__ = "users"
 
@@ -17,6 +25,8 @@ class User(db.Model):
     points = db.Column(db.Integer, default=0)
     time_stamp = db.Column(db.Integer, default=current_time_stamp)
     is_verified = db.Column(db.Text, default="False")
+    
+    bookmarked_posts = db.relationship('Post', secondary=bookmarks, backref=db.backref('bookmarked_by', lazy='dynamic'))
 
     def __repr__(self):
         return f"<User {self.username}>"
